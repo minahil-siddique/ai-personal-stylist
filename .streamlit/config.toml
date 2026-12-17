@@ -1,0 +1,17 @@
+[server]
+maxUploadSize = 10          # MB: matches the limit shown in the app
+enableXsrfProtection = true
+
+[browser]
+gatherUsageStats = false    # no Streamlit telemetry about visitors
+
+[client]
+showErrorDetails = false    # never show internal errors or file paths to visitors
+toolbarMode = "minimal"
+
+[theme]
+primaryColor = "#D6457A"
+backgroundColor = "#FFF6F9"
+secondaryBackgroundColor = "#FFE4EE"
+textColor = "#4A2B3D"
+font = "sans serif"

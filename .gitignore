@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+data/raw/
+data/images/
+data/features/
+data/pairs*.csv
+.streamlit/secrets.toml
+models/runs/
+logs/

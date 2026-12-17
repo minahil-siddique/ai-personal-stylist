@@ -1,0 +1,38 @@
+[
+  {
+    "name": "baseline",
+    "hidden": 512,
+    "dropout": 0.3,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "negatives": 1,
+    "val_hr10": 0.27625664078463424
+  },
+  {
+    "name": "smaller + dropout",
+    "hidden": 256,
+    "dropout": 0.5,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "negatives": 1,
+    "val_hr10": 0.2848385778504291
+  },
+  {
+    "name": "+ 4 negatives, slower",
+    "hidden": 256,
+    "dropout": 0.5,
+    "lr": 0.0005,
+    "weight_decay": 0.0,
+    "negatives": 4,
+    "val_hr10": 0.2921945239068247
+  },
+  {
+    "name": "+ weight decay",
+    "hidden": 256,
+    "dropout": 0.5,
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "negatives": 4,
+    "val_hr10": 0.2946465059256232
+  }
+]

@@ -1,0 +1,5 @@
+{
+  "name": "+ weight decay",
+  "hidden": 256,
+  "dropout": 0.5
+}

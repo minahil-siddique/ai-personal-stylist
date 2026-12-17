@@ -1,0 +1,7 @@
+# Everything needed to retrain (scripts 01-04)
+-r requirements.txt
+pandas>=2.2
+scikit-learn>=1.4
+matplotlib>=3.8
+seaborn>=0.13
+tabulate>=0.9

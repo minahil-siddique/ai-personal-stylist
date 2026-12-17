@@ -1,0 +1,93 @@
+{
+  "test_pairs": 2557,
+  "test_scenes": 1000,
+  "negatives_per_test": 99,
+  "summary": {
+    "same category | Random": {
+      "HR@1": 0.012,
+      "HR@5": 0.045,
+      "HR@10": 0.1,
+      "NDCG@10": 0.046,
+      "AUC": 0.5
+    },
+    "same category | Most popular": {
+      "HR@1": 0.075,
+      "HR@5": 0.153,
+      "HR@10": 0.2,
+      "NDCG@10": 0.13,
+      "AUC": 0.361
+    },
+    "same category | Visual similarity (ResNet)": {
+      "HR@1": 0.022,
+      "HR@5": 0.077,
+      "HR@10": 0.138,
+      "NDCG@10": 0.069,
+      "AUC": 0.54
+    },
+    "same category | Model: global only": {
+      "HR@1": 0.051,
+      "HR@5": 0.15,
+      "HR@10": 0.236,
+      "NDCG@10": 0.129,
+      "AUC": 0.628
+    },
+    "same category | Model: global + local (full)": {
+      "HR@1": 0.073,
+      "HR@5": 0.179,
+      "HR@10": 0.26,
+      "NDCG@10": 0.153,
+      "AUC": 0.652
+    },
+    "any category | Random": {
+      "HR@1": 0.011,
+      "HR@5": 0.049,
+      "HR@10": 0.097,
+      "NDCG@10": 0.045,
+      "AUC": 0.499
+    },
+    "any category | Most popular": {
+      "HR@1": 0.066,
+      "HR@5": 0.158,
+      "HR@10": 0.203,
+      "NDCG@10": 0.128,
+      "AUC": 0.358
+    },
+    "any category | Visual similarity (ResNet)": {
+      "HR@1": 0.028,
+      "HR@5": 0.092,
+      "HR@10": 0.147,
+      "NDCG@10": 0.078,
+      "AUC": 0.532
+    },
+    "any category | Model: global only": {
+      "HR@1": 0.063,
+      "HR@5": 0.168,
+      "HR@10": 0.25,
+      "NDCG@10": 0.142,
+      "AUC": 0.636
+    },
+    "any category | Model: global + local (full)": {
+      "HR@1": 0.087,
+      "HR@5": 0.196,
+      "HR@10": 0.282,
+      "NDCG@10": 0.171,
+      "AUC": 0.667
+    }
+  },
+  "hr10_by_category": {
+    "Skirts": 0.161,
+    "Earrings": 0.171,
+    "Jackets & Coats": 0.222,
+    "Necklaces": 0.235,
+    "Shorts": 0.247,
+    "Shoes": 0.254,
+    "Tops": 0.255,
+    "Sunglasses": 0.282,
+    "Bags": 0.285,
+    "Pants": 0.296
+  },
+  "coverage_top10": {
+    "Most popular": 0.005876476464711759,
+    "Model: global + local (full)": 0.3928424516659811
+  }
+}
