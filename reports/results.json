@@ -1,0 +1,150 @@
+{
+  "test_outfits": 1000,
+  "outfit": {
+    "questions": 2557,
+    "Random": {
+      "HR@1": 0.0106,
+      "HR@5": 0.0434,
+      "HR@10": 0.1013,
+      "NDCG@10": 0.0452,
+      "AUC": 0.5036
+    },
+    "Most popular": {
+      "HR@1": 0.068,
+      "HR@5": 0.147,
+      "HR@10": 0.1901,
+      "NDCG@10": 0.1248,
+      "AUC": 0.3596
+    },
+    "Looks alike (vision model only)": {
+      "HR@1": 0.0661,
+      "HR@5": 0.1873,
+      "HR@10": 0.2874,
+      "NDCG@10": 0.1595,
+      "AUC": 0.6704
+    },
+    "Matching model": {
+      "HR@1": 0.0982,
+      "HR@5": 0.3031,
+      "HR@10": 0.4368,
+      "NDCG@10": 0.2463,
+      "AUC": 0.7797
+    },
+    "belongs": {
+      "accuracy": 0.707,
+      "precision": 0.711,
+      "recall": 0.698,
+      "f1": 0.704
+    },
+    "calibration": [
+      {
+        "says": 12.8,
+        "is": 15.4,
+        "count": 609
+      },
+      {
+        "says": 30.5,
+        "is": 28.2,
+        "count": 1282
+      },
+      {
+        "says": 49.6,
+        "is": 50.5,
+        "count": 1410
+      },
+      {
+        "says": 70.3,
+        "is": 69.0,
+        "count": 1084
+      },
+      {
+        "says": 86.5,
+        "is": 87.9,
+        "count": 729
+      }
+    ]
+  },
+  "pieces": {
+    "questions": 4404,
+    "Random": {
+      "HR@1": 0.0104,
+      "HR@5": 0.0543,
+      "HR@10": 0.1015,
+      "NDCG@10": 0.0464,
+      "AUC": 0.5066
+    },
+    "Most popular": {
+      "HR@1": 0.0477,
+      "HR@5": 0.1126,
+      "HR@10": 0.1462,
+      "NDCG@10": 0.0941,
+      "AUC": 0.3073
+    },
+    "Looks alike (vision model only)": {
+      "HR@1": 0.0438,
+      "HR@5": 0.153,
+      "HR@10": 0.238,
+      "NDCG@10": 0.1257,
+      "AUC": 0.6396
+    },
+    "Matching model": {
+      "HR@1": 0.0334,
+      "HR@5": 0.1317,
+      "HR@10": 0.2291,
+      "NDCG@10": 0.1143,
+      "AUC": 0.6427
+    },
+    "belongs": {
+      "accuracy": 0.597,
+      "precision": 0.598,
+      "recall": 0.593,
+      "f1": 0.595
+    },
+    "calibration": [
+      {
+        "says": 11.0,
+        "is": 27.9,
+        "count": 290
+      },
+      {
+        "says": 32.9,
+        "is": 36.1,
+        "count": 1494
+      },
+      {
+        "says": 50.7,
+        "is": 49.6,
+        "count": 5485
+      },
+      {
+        "says": 66.7,
+        "is": 68.1,
+        "count": 1370
+      },
+      {
+        "says": 82.1,
+        "is": 77.5,
+        "count": 169
+      }
+    ]
+  },
+  "hit_rate_by_category": {
+    "Bags": 0.352,
+    "Earrings": 0.268,
+    "Jackets & Coats": 0.367,
+    "Necklaces": 0.382,
+    "Pants": 0.377,
+    "Shoes": 0.505,
+    "Shorts": 0.381,
+    "Skirts": 0.357,
+    "Sunglasses": 0.394,
+    "Tops": 0.463
+  },
+  "two_pieces": {
+    "clear": 0.815,
+    "close": 0.576,
+    "outfit": 0.7797,
+    "pieces": 0.6427,
+    "share_clear": 0.862
+  }
+}

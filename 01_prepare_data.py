@@ -14,6 +14,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 from PIL import Image
@@ -89,6 +90,15 @@ with ThreadPoolExecutor(max_workers=12) as pool:
 before = len(pairs)
 pairs = pairs[pairs["scene"].map(ok) & pairs["product"].map(ok)].reset_index(drop=True)
 print(f"Images: {sum(ok.values()):,}/{len(signatures):,} downloaded. Pairs kept: {len(pairs):,}/{before:,}")
+
+# Splitting the dataset into Training (80%), Validation (10%) and Test (10%) sets
+# Split by outfit photo, not by row, so no photo is trained on and then tested on.
+scenes = pairs["scene"].unique().to_numpy(dtype=object)
+np.random.default_rng(SEED).shuffle(scenes)
+n = len(scenes)
+split_of = dict(zip(scenes, np.repeat(["train", "val", "test"], [int(0.8 * n), int(0.9 * n) - int(0.8 * n), n - int(0.9 * n)])))
+pairs["split"] = pairs["scene"].map(split_of)
+print(pairs["split"].value_counts().to_dict())
 
 pairs.to_csv(DATA_DIR / "pairs.csv", index=False)
 print("Saved data/pairs.csv")

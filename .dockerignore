@@ -1,6 +1,0 @@
-.venv/
-data/
-logs/
-models/runs/
-__pycache__/
-.git/

@@ -1,12 +1,16 @@
-"""Turning images into ResNet-50 features. Used by training AND by the app, so both see images
+"""Turning photos into numbers with the vision model. Used by training AND by the app, so both see images
 prepared exactly the same way."""
 
+import hashlib
+import os
+
 import numpy as np
+import requests
 from PIL import Image, ImageDraw, ImageOps
 
-from stylist.config import IMG_SIZE
+from stylist.config import IMG_SIZE, VISION_MODEL, VISION_MODEL_SHA256, VISION_MODEL_URL
 
-GREY = (124, 116, 104)  # ImageNet mean colour: a "neutral" fill the network has seen as average
+GREY = (124, 116, 104)  # a neutral fill for padding and for the hidden product
 
 
 def to_square(img: Image.Image) -> Image.Image:
@@ -31,34 +35,64 @@ def mask_box(img: Image.Image, box) -> Image.Image:
     return img
 
 
-def load_resnet():
-    """ResNet-50 trained on ImageNet, without its classification layer: outputs a 7x7x2048 feature map."""
-    import tensorflow as tf
+def download_vision_model() -> None:
+    """Fetch the vision model once. It's only kept if it is exactly the file this project was trained with."""
+    VISION_MODEL.parent.mkdir(parents=True, exist_ok=True)
+    part, seen = VISION_MODEL.with_suffix(".part"), hashlib.sha256()
+    with requests.get(VISION_MODEL_URL, stream=True, timeout=30) as reply, open(part, "wb") as f:
+        reply.raise_for_status()
+        for chunk in reply.iter_content(1 << 20):
+            seen.update(chunk)
+            f.write(chunk)
+    if seen.hexdigest() != VISION_MODEL_SHA256:
+        part.unlink()
+        raise OSError("the downloaded vision model is damaged")
+    os.replace(part, VISION_MODEL)
 
-    return tf.keras.applications.ResNet50(weights="imagenet", include_top=False, input_shape=(IMG_SIZE, IMG_SIZE, 3))
+
+class FashionEncoder:
+    """Marqo-FashionSigLIP (Apache 2.0): a vision model trained on fashion photos. Turns an image into 768 numbers
+    that describe the clothes in it. Used as it is, not retrained. Runs on ONNX Runtime, so no deep-learning
+    framework is needed, and several threads can share one encoder."""
+
+    def __init__(self, threads: int = 4):
+        import onnxruntime as ort
+
+        if not VISION_MODEL.exists():
+            download_vision_model()
+        options = ort.SessionOptions()
+        options.intra_op_num_threads = threads
+        self._session = ort.InferenceSession(VISION_MODEL, options, providers=["CPUExecutionProvider"])
+
+    def __call__(self, images: list) -> np.ndarray:
+        """[n, 768], each row of length 1."""
+        batch = np.stack([np.asarray(to_square(im), dtype="float32") for im in images])
+        batch = (batch / 127.5 - 1).transpose(0, 3, 1, 2)
+        out = self._session.run(None, {"pixel_values": batch})[0]
+        return out / np.linalg.norm(out, axis=1, keepdims=True)
 
 
-def extract(resnet, images: list) -> tuple[np.ndarray, np.ndarray]:
-    """Return (global features [n, 2048], region features [n, 49, 2048]) for a list of PIL images."""
-    from tensorflow.keras.applications.resnet50 import preprocess_input
-
-    batch = np.stack([np.asarray(to_square(im), dtype="float32") for im in images])
-    fmap = resnet.predict(preprocess_input(batch), verbose=0)          # [n, 7, 7, 2048]
-    regions = fmap.reshape(len(images), 49, 2048)
-    return regions.mean(axis=1), regions
+MAX_PIXELS = 40_000_000
+ALLOWED_FORMATS = ("JPEG", "PNG")
 
 
 def safe_open(file) -> Image.Image:
-    """Open an uploaded image safely: check it's a real image, apply phone rotation, drop all metadata.
+    """Open an uploaded photo without trusting it.
 
-    Privacy: EXIF metadata can hold GPS location and phone details. Copying only the pixels
-    into a fresh image throws all of it away. Huge images are shrunk to limit memory use.
+    - Only real JPEG and PNG files: the content decides, not the file name, and Pillow's other
+      (less tested) decoders are never reached.
+    - The size is read from the header first, so a tiny file that unpacks into a huge image
+      (a "decompression bomb") is refused before it uses any memory.
+    - Only the pixels are copied into a fresh image. Anything else in the file (GPS location,
+      phone details, hidden or appended data) is left behind. Nothing is written to disk or run.
     """
-    Image.MAX_IMAGE_PIXELS = 40_000_000   # refuse "decompression bomb" files
-    img = Image.open(file)
-    img.verify()                          # raises if the file is not a valid image
-    file.seek(0) if hasattr(file, "seek") else None
-    img = ImageOps.exif_transpose(Image.open(file)).convert("RGB")
+    with Image.open(file, formats=ALLOWED_FORMATS) as img:
+        if img.width * img.height > MAX_PIXELS:
+            raise ValueError("image has too many pixels")
+        img.verify()                      # raises if the file is damaged
+    file.seek(0)
+    with Image.open(file, formats=ALLOWED_FORMATS) as img:
+        img = ImageOps.exif_transpose(img).convert("RGB")
     clean = Image.new("RGB", img.size)
     clean.paste(img)                      # pixels only, no metadata
     clean.thumbnail((1024, 1024))

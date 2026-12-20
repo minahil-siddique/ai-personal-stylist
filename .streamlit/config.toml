@@ -9,9 +9,33 @@ gatherUsageStats = false    # no Streamlit telemetry about visitors
 showErrorDetails = false    # never show internal errors or file paths to visitors
 toolbarMode = "minimal"
 
+# Palette measured from the reference design: off-white page, stone panels, camel frame, gold action, black type.
 [theme]
-primaryColor = "#D6457A"
-backgroundColor = "#FFF6F9"
-secondaryBackgroundColor = "#FFE4EE"
-textColor = "#4A2B3D"
-font = "sans serif"
+base = "light"
+primaryColor = "#6F2B3B"              # burgundy: selected pills and focus (white text passes AA)
+backgroundColor = "#F6F5F1"           # off-white page
+secondaryBackgroundColor = "#DAD6CB"  # stone: inputs, uploader, sidebar
+textColor = "#1E1B17"                 # near-black
+borderColor = "#C6C4B8"
+linkColor = "#6B553F"
+codeBackgroundColor = "#EFE9E0"
+greenColor = "#6F8160"                # sage, for positive notes
+orangeColor = "#A9783C"               # champagne / caramel accent
+grayColor = "#6E5D4E"
+font = "Jost:https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap"
+headingFont = "'Bodoni Moda':https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&display=swap"
+headingFontWeights = [600, 600, 600, 500, 500, 500]
+baseRadius = "14px"
+buttonRadius = "full"
+showSidebarBorder = false
+chartCategoricalColors = ["#1E1B17", "#C08B47", "#A98F6C", "#8A9A7B", "#C6C4B8"]
+
+[theme.sidebar]
+backgroundColor = "#DAD6CB"
+secondaryBackgroundColor = "#F6F5F1"
+textColor = "#1E1B17"
+borderColor = "#C6C4B8"
+primaryColor = "#1E1B17"
+linkColor = "#6B553F"
+codeBackgroundColor = "#F6F5F1"
+codeTextColor = "#1E1B17"
