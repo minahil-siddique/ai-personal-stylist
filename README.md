@@ -4,6 +4,8 @@ Upload a photo of an outfit and get shoes, bags, jackets and jewellery that go w
 
 A machine learning project: a matching model trained on real outfits, the classifiers that clean its catalogue and read the photo, and a Streamlit app on top.
 
+**[Try the live app](https://minahil-ai-stylist.streamlit.app)**
+
 ![The app with an outfit photo, suggested pieces and the ratings](docs/app.jpg)
 
 ## Results
